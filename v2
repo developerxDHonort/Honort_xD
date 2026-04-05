@@ -1,0 +1,27 @@
+local boat = workspace:WaitForChild("Boats"):WaitForChild("Beast Hunter")
+
+while true do
+	task.wait(0.2) -- обновление каждые 0.2 сек
+
+	-- Speed Value
+	local speed = boat:FindFirstChild("Speed")
+	if speed and speed:IsA("NumberValue") then
+		speed.Value = 1000 -- поставь сколько хочешь
+	end
+
+	-- VehicleSeat
+	local seat = boat:FindFirstChild("VehicleSeat")
+	if seat then
+		seat.MaxSpeed = 1000
+		seat.Torque = 50000
+	end
+
+	-- Engine / BodyVelocity
+	for _,v in pairs(boat:GetDescendants()) do
+		if v:IsA("BodyVelocity") then
+			v.MaxForce = Vector3.new(999999,999999,999999)
+			v.Velocity = v.Velocity.Unit * 1000
+		end
+        print("hello")
+	end
+end
